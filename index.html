@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anniversary</title>
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: #ffe6f1;
+        margin: 0;
+        text-align: center;
+        color: #444;
+        overflow-x: hidden;
+    }
+
+    .fade {
+        opacity: 0;
+        transform: translateY(15px);
+        animation: fadeIn 0.7s ease forwards;
+    }
+    @keyframes fadeIn {
+        to { opacity:1; transform:translateY(0); }
+    }
+
+    .heart {
+        position: fixed;
+        color: #ff5fa2;
+        font-size: 20px;
+        animation: floatHearts 5s linear infinite;
+        opacity: 0.7;
+    }
+    @keyframes floatHearts {
+        0% {transform: translateY(0); opacity:1;}
+        100% {transform: translateY(-200px); opacity:0;}
+    }
+
+    #passwordScreen, #mainMenu, .contentPage, #finalMsg {
+        display:none;
+    }
+    #passwordScreen.active,
+    #mainMenu.active,
+    .contentPage.active,
+    #finalMsg.active {
+        display:block;
+    }
+
+    header {
+        padding: 40px;
+        background: #ffb6d9;
+        color: white;
+        font-size: 26px;
+        font-weight: bold;
+        animation: glow 2s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+        from {box-shadow:0 0 5px #ffb6d9;}
+        to {box-shadow:0 0 20px #ff7fbf;}
+    }
+
+    input {
+        padding: 12px;
+        width: 200px;
+        border-radius: 10px;
+        border:1px solid #ccc;
+        text-align:center;
+    }
+
+    button {
+        padding: 14px 20px;
+        margin: 12px;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        background: #ff9bc9;
+        color: white;
+        transition: 0.25s;
+    }
+    button:hover {
+        transform: scale(1.05);
+        background: #ff76b8;
+    }
+
+    section {
+        margin: 40px auto;
+        max-width: 700px;
+        background: #ffffffcc;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        backdrop-filter: blur(6px);
+    }
+
+    ul {list-style:none; padding:0;}
+    ul li {
+        background:#ffe1ec;
+        margin:7px;
+        padding:10px;
+        border-radius:10px;
+    }
+
+    .backBtn {background:#777;}
+
+    .gallery {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    .gallery img {
+        width: 160px;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        transition: 0.3s;
+    }
+    .gallery img:hover {
+        transform: scale(1.07);
+    }
+
+    /* Final message animation */
+    #finalMsg h1 {
+        font-size: 28px;
+        animation: pulse 2s infinite ease-in-out;
+        color: #ff4f94;
+    }
+    @keyframes pulse {
+        0% { transform: scale(1);}
+        50% { transform: scale(1.05);}
+        100% { transform: scale(1);}
+    }
+</style>
+</head>
+<body>
+
+<!-- Background music -->
+<audio id="bgMusic" autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+<script>
+    const audio = document.getElementById("bgMusic");
+    audio.volume = 0.3;
+</script>
+
+<header class="fade">💗 Happy 1 Month Anniversary 💗</header>
+
+<script>
+    function createHeart(){
+        const heart = document.createElement("div");
+        heart.innerHTML = "💗";
+        heart.classList.add("heart");
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.top = "100vh";
+        heart.style.fontSize = (Math.random()*15 + 20)+"px";
+        document.body.appendChild(heart);
+        setTimeout(()=>{heart.remove()},4000);
+    }
+    setInterval(createHeart, 500);
+</script>
+
+<div id="passwordScreen" class="active fade">
+    <h2>Enter the special date</h2>
+    <input type="password" id="pwdInput">
+    <br><br>
+    <button onclick="checkPassword()">Submit</button>
+    <p id="errorMsg" style="color:red;"></p>
+</div>
+
+<div id="mainMenu" class="fade">
+    <h2>Choose one, baby 💕</h2>
+    <button onclick="openPage('pageLoveLetter')">Love Letter</button>
+    <button onclick="openPage('pagePhotos')">Our Photos</button>
+    <button onclick="openPage('pageThings')">Things I Love About You</button>
+    <button onclick="openPage('pagePromises')">My Promises</button>
+    <button onclick="openFinal()">💟 Final Message</button>
+</div>
+
+<div id="pageLoveLetter" class="contentPage fade">
+<section>
+    <h2>Dear baby,</h2>
+    <p>
+        Oh my love... my all mine…  
+        You’ve made this month feel like something soft and warm.  
+        Thank you for letting me be someone special in your life.  
+        I adore you, baby 💗 ilopeyoubabe muaahh <3
+    </p>
+</section>
+<button class="backBtn" onclick="backMenu()">← Back</button>
+</div>
+
+<div id="pagePhotos" class="contentPage fade">
+<section>
+    <h2>Our Photos</h2>
+    <div class="gallery">
+        <img src="beach.jpg">
+        <img src="car.jpg">
+        <img src="1st.jpg">
+        <img src="zus.jpg">
+        <img src="pizza.jpg">
+    </div>
+</section>
+<button class="backBtn" onclick="backMenu()">← Back</button>
+</div>
+
+<div id="pageThings" class="contentPage fade">
+<section>
+    <h2>Things I Love About You, baby</h2>
+    <ul>
+        <li>Your smile</li>
+        <li>Your laugh</li>
+        <li>Your voice</li>
+        <li>tua dari saya</li>
+        <li>Your heart</li>
+        <li>Your softness</li>
+        <li>The way you make me feel wanted</li>
+    </ul>
+</section>
+<button class="backBtn" onclick="backMenu()">← Back</button>
+</div>
+
+<div id="pagePromises" class="contentPage fade">
+<section>
+    <h2>My Promises to you, baby</h2>
+    <ul>
+        <li>I will always care for you</li>
+        <li>I will respect your feelings</li>
+        <li>I will stay loyal to you</li>
+        <li>I will support you through everything</li>
+        <li>I will remind you how much you mean to me</li>
+    </ul>
+</section>
+<button class="backBtn" onclick="backMenu()">← Back</button>
+</div>
+
+<div id="finalMsg" class="fade">
+<section>
+    <h1>Baby…  
+    I’m really happy I met you 💗  
+    And this… is just the beginning.</h1>
+</section>
+</div>
+
+<script>
+    const correctPassword = "2611"; 
+
+    function checkPassword(){
+        const val = document.getElementById("pwdInput").value;
+        if(val === correctPassword){
+            document.getElementById("passwordScreen").classList.remove("active");
+            document.getElementById("mainMenu").classList.add("active");
+        } else {
+            document.getElementById("errorMsg").innerText = "Try again, baby ❤️";
+        }
+    }
+
+    function openPage(pageId){
+        document.getElementById("mainMenu").classList.remove("active");
+        document.getElementById(pageId).classList.add("active");
+    }
+
+    function backMenu(){
+        document.querySelectorAll(".contentPage").forEach(page=>{
+            page.classList.remove("active");
+        });
+        document.getElementById("mainMenu").classList.add("active");
+    }
+
+    function openFinal(){
+        document.getElementById("mainMenu").classList.remove("active");
+        document.getElementById("finalMsg").classList.add("active");
+    }
+</script>
+
+</body>
+</html>
